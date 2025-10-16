@@ -22,18 +22,17 @@ public class DemoMain {
 
         // 周六（示例：后续 6 元/60分）
         ruleSet.addRule(DayOfWeek.SATURDAY, PeriodPricingRule.of("00:00:00","08:00:00", 60, BigDecimal.ZERO, 60, BigDecimal.valueOf(6)));
-        ruleSet.addRule(DayOfWeek.SATURDAY, PeriodPricingRule.of("08:00:01","18:00:00", 60, BigDecimal.ZERO, 60, BigDecimal.valueOf(6)));
-        ruleSet.addRule(DayOfWeek.SATURDAY, PeriodPricingRule.of("18:00:01","00:00:00", 60, BigDecimal.ZERO, 60, BigDecimal.valueOf(6)));
+        ruleSet.addRule(DayOfWeek.SATURDAY, PeriodPricingRule.of("08:00:00","18:00:00", 60, BigDecimal.ZERO, 60, BigDecimal.valueOf(6)));
+        ruleSet.addRule(DayOfWeek.SATURDAY, PeriodPricingRule.of("18:00:00","00:00:00", 60, BigDecimal.ZERO, 60, BigDecimal.valueOf(6)));
 
         // 周日（示例：首段1元，之后0.5元/60分）
         BigDecimal HALF = new BigDecimal("0.5");
-        ruleSet.addRule(DayOfWeek.SUNDAY, PeriodPricingRule.of("00:00:00","08:00:00", 60, BigDecimal.valueOf(1), 60, HALF));
-        ruleSet.addRule(DayOfWeek.SUNDAY, PeriodPricingRule.of("08:00:01","18:00:00", 60, BigDecimal.valueOf(1), 60, HALF));
-        ruleSet.addRule(DayOfWeek.SUNDAY, PeriodPricingRule.of("18:00:01","00:00:00", 60, BigDecimal.valueOf(1), 60, HALF));
+        ruleSet.addRule(DayOfWeek.SUNDAY, PeriodPricingRule.of("20:00:00","08:00:00", 60, BigDecimal.valueOf(1), 60, HALF));
+        ruleSet.addRule(DayOfWeek.SUNDAY, PeriodPricingRule.of("08:00:00","20:00:00", 60, BigDecimal.valueOf(1), 60, HALF));
 
         // 跨天示例：周六 21:30 -> 周日 09:20
-        LocalDateTime in  = LocalDateTime.parse("2025-10-16T11:30:00");
-        LocalDateTime out = LocalDateTime.parse("2025-10-17T09:20:00");
+        LocalDateTime in  = LocalDateTime.parse("2025-10-19T06:30:00");
+        LocalDateTime out = LocalDateTime.parse("2025-10-19T17:20:00");
 
         ParkingFeeResult r = ParkingFeeCalculator.compute(ruleSet, in, out);
 
